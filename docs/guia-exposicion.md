@@ -18,7 +18,7 @@ Duración sugerida: mostrar la tienda y después el efecto del stock en el panel
 - HUINA 1580 y HUINA 1577 están agotados en el catálogo.
 - El stock distinto de cero es de demostración.
 - No hay pasarela de pago.
-- La base del equipo es MariaDB 10.4.32 en el puerto 3306. Laravel 13 la admite desde MariaDB 10.3.
+- La base está en XAMPP: MariaDB 10.4.32, puerto 3306, base `sectyt_ecuador_db`, visible en `http://localhost/phpmyadmin`. Laravel 13 la admite desde MariaDB 10.3.
 - El servidor de esta aplicación usa el puerto 8002.
 
 ## Si piden cambiar algo en vivo

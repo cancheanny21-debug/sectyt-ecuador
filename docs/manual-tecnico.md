@@ -6,6 +6,23 @@ Laravel 13, Blade, Bootstrap 5.3 y Eloquent. La interfaz pública y el panel com
 
 Zona horaria: `America/Guayaquil`. Idioma: español. Moneda: USD.
 
+## Dónde está la base
+
+La base está en el MariaDB de XAMPP.
+
+| Dato | Valor |
+| --- | --- |
+| Programa | XAMPP |
+| Motor | MariaDB 10.4.32 |
+| Host y puerto | `127.0.0.1:3306` |
+| Usuario | `root` sin contraseña |
+| Base | `sectyt_ecuador_db` |
+| Pruebas | `sectyt_ecuador_testing` |
+| phpMyAdmin | `http://localhost/phpmyadmin` |
+| Cotejamiento | `utf8mb4_unicode_ci` |
+
+`DB_CONNECTION=mysql` en `.env` es el controlador de Laravel. La conexión llega al MariaDB de XAMPP. phpMyAdmin usa el PHP 8.2.12 de Apache. La aplicación usa el PHP de la consola y el puerto 8002.
+
 ## Tablas
 
 `users`, `categories`, `products`, `customers`, `sales`, `sale_details`, más las tablas de sesión, caché y trabajos de Laravel.
@@ -21,7 +38,7 @@ Relaciones:
 
 ## Pedido e inventario
 
-`SaleService::register()` abre una transacción, bloquea cada producto con `lockForUpdate()`, copia el precio de MySQL y crea la venta en estado `pendiente`. No descuenta stock.
+`SaleService::register()` abre una transacción, bloquea cada producto con `lockForUpdate()`, copia el precio guardado en MariaDB y crea la venta en estado `pendiente`. No descuenta stock.
 
 `confirm()` solo acepta un pendiente, vuelve a bloquear los productos y descuenta. Si no alcanza, la transacción se revierte.
 
