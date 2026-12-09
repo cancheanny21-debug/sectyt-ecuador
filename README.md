@@ -38,7 +38,7 @@ El motor activo es MySQL Community Server 8.4.13, edición GPL.
 - Instalación: `C:\mysql-8.4`
 - phpMyAdmin: `http://localhost/phpmyadmin`, servidor **MySQL Community Server 8.4**
 
-La aplicación se abre con `php artisan serve --host=127.0.0.1 --port=8002`.
+`php artisan serve` abre el puerto 8002 porque `.env` define `SERVER_PORT=8002`. El puerto 8000 queda libre para el otro proyecto.
 
 Para que MySQL arranque como servicio de Windows, en una consola de administrador:
 
@@ -63,7 +63,7 @@ php artisan key:generate
 php artisan migrate --force
 php artisan db:seed --force
 php artisan storage:link
-php artisan serve --host=127.0.0.1 --port=8002
+php artisan serve
 ```
 
 Abrir `http://127.0.0.1:8002`.
