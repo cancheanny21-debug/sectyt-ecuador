@@ -73,22 +73,45 @@ body {
     .sectyt-sidebar.offcanvas-lg {
         position: sticky;
         top: 0;
+        flex: 0 0 260px;
+        width: 260px !important;
+        max-width: 260px;
         height: 100vh;
+        overflow-y: auto;
         background: var(--sectyt-black) !important;
         border-right: 0;
+        visibility: visible !important;
+        transform: none !important;
     }
 }
 
-.sectyt-sidebar a {
+.sectyt-sidebar-brand {
+    color: var(--sectyt-yellow);
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+}
+
+.sectyt-sidebar-brand img {
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.sectyt-sidebar .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
     color: var(--sectyt-white);
     text-decoration: none;
     border-radius: 0.6rem;
+    padding: 0.65rem 0.85rem;
+    white-space: nowrap;
 }
 
-.sectyt-sidebar a.active,
-.sectyt-sidebar a:hover {
-    background: rgba(255, 193, 7, 0.16);
-    color: var(--sectyt-yellow);
+.sectyt-sidebar .nav-link.active,
+.sectyt-sidebar .nav-link:hover {
+    background: var(--sectyt-yellow);
+    color: var(--sectyt-black);
 }
 
 .sectyt-topbar {

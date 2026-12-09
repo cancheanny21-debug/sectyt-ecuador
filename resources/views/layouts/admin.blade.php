@@ -7,28 +7,29 @@
                 <span id="adminMenuLabel" class="sectyt-brand">SECTYT ECUADOR</span>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" data-bs-target="#adminMenu" aria-label="Cerrar menú"></button>
             </div>
-            <div class="offcanvas-body d-flex flex-column p-4">
-            <a href="{{ route('admin.dashboard') }}" class="d-none d-lg-inline-block mb-4 sectyt-brand text-decoration-none">
-                SECTYT ECUADOR
+            <div class="offcanvas-body d-flex flex-column px-3 py-4">
+            <a href="{{ route('admin.dashboard') }}" class="sectyt-sidebar-brand d-none d-lg-flex align-items-center gap-2 mb-4 text-decoration-none">
+                <img src="{{ asset('assets/img/sectyt-logo.jpg') }}" alt="" width="42" height="42">
+                <span>SECTYT ECUADOR</span>
             </a>
-            <nav class="nav flex-column gap-2">
-                <a class="nav-link px-3 py-2 {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}" href="{{ route('admin.dashboard') }}">
-                    <i class="bi bi-speedometer2 me-2"></i> Panel
+            <nav class="nav flex-column gap-1">
+                <a class="nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}" href="{{ route('admin.dashboard') }}">
+                    <i class="bi bi-speedometer2"></i> Panel
                 </a>
-                <a class="nav-link px-3 py-2 {{ request()->routeIs('admin.products.*') ? 'active' : '' }}" href="{{ route('admin.products.index') }}">
-                    <i class="bi bi-box-seam me-2"></i> Productos
+                <a class="nav-link {{ request()->routeIs('admin.products.*') ? 'active' : '' }}" href="{{ route('admin.products.index') }}">
+                    <i class="bi bi-box-seam"></i> Productos
                 </a>
-                <a class="nav-link px-3 py-2 {{ request()->routeIs('admin.categories.*') ? 'active' : '' }}" href="{{ route('admin.categories.index') }}">
-                    <i class="bi bi-tags me-2"></i> Categorías
+                <a class="nav-link {{ request()->routeIs('admin.categories.*') ? 'active' : '' }}" href="{{ route('admin.categories.index') }}">
+                    <i class="bi bi-tags"></i> Categorías
                 </a>
-                <a class="nav-link px-3 py-2 {{ request()->routeIs('admin.customers.*') ? 'active' : '' }}" href="{{ route('admin.customers.index') }}">
-                    <i class="bi bi-people me-2"></i> Clientes
+                <a class="nav-link {{ request()->routeIs('admin.customers.*') ? 'active' : '' }}" href="{{ route('admin.customers.index') }}">
+                    <i class="bi bi-people"></i> Clientes
                 </a>
-                <a class="nav-link px-3 py-2 {{ request()->routeIs('admin.inventory.*') ? 'active' : '' }}" href="{{ route('admin.inventory.index') }}">
-                    <i class="bi bi-boxes me-2"></i> Inventario
+                <a class="nav-link {{ request()->routeIs('admin.inventory.*') ? 'active' : '' }}" href="{{ route('admin.inventory.index') }}">
+                    <i class="bi bi-boxes"></i> Inventario
                 </a>
-                <a class="nav-link px-3 py-2 {{ request()->routeIs('admin.sales.*') ? 'active' : '' }}" href="{{ route('admin.sales.index') }}">
-                    <i class="bi bi-receipt me-2"></i> Ventas
+                <a class="nav-link {{ request()->routeIs('admin.sales.*') ? 'active' : '' }}" href="{{ route('admin.sales.index') }}">
+                    <i class="bi bi-receipt"></i> Ventas
                 </a>
             </nav>
             </div>

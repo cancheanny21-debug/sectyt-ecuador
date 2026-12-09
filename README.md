@@ -10,13 +10,21 @@ Integrantes:
 - CANCHE MONTAÑO ANNY LISETH
 - COLOBON ARBOLEDA MADY JASMIN
 
+Repositorio: https://github.com/cancheanny21-debug/sectyt-ecuador
+
 ## Qué hace
 
-- Panel: productos, categorías, clientes, inventario, ventas y estadísticas leídas de la base de datos.
-- Al abrir `http://127.0.0.1:8002` se entra al ingreso. Después del ingreso, el panel muestra el CRUD.
-- El pedido nace pendiente. El stock baja al confirmar y vuelve si se cancela una venta ya confirmada o entregada.
-- Las fotos salen del catálogo por unidad. Cada archivo corresponde al modelo recortado de esa página.
-- No hay cobro real. El método de pago es solo una declaración.
+Aplicación Laravel de gestión. Al abrir `http://127.0.0.1:8002` aparece el ingreso. Después, la barra lateral abre el CRUD:
+
+- Productos: crear, consultar, editar y eliminar.
+- Categorías: crear, consultar, editar y eliminar.
+- Clientes: crear, consultar, editar y eliminar.
+- Inventario: consultar y actualizar el stock.
+- Ventas: registrar un pedido, confirmarlo, entregarlo o cancelarlo.
+
+El pedido nace pendiente. El stock baja al confirmar y vuelve si se cancela una venta ya confirmada o entregada. Los formularios validan los datos antes de guardarlos. Las fotos salen del catálogo por unidad. No hay cobro real: el método de pago es solo una declaración.
+
+Ingreso de demostración: `admin@sectyt.test` / `Sectyt-Demo-2026`. Esos valores están en `.env.example`. El archivo `.env` no se publica.
 
 ## Base de datos
 
