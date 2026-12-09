@@ -1,6 +1,6 @@
 # SECTYT ECUADOR
 
-Tienda y panel de administración para la comercialización de vehículos a control remoto.
+Gestión de vehículos a control remoto: productos, categorías, clientes, inventario y ventas.
 
 Proyecto académico del Instituto Superior Tecnológico Alberto Enríquez (ISTAE), asignatura Programación Web Avanzada, grupo 01.
 
@@ -12,8 +12,8 @@ Integrantes:
 
 ## Qué hace
 
-- Tienda pública: inicio, catálogo, ficha, promociones, carrito y registro de pedido.
 - Panel: productos, categorías, clientes, inventario, ventas y estadísticas leídas de la base de datos.
+- Al abrir `http://127.0.0.1:8002` se entra al ingreso. Después del ingreso, el panel muestra el CRUD.
 - El pedido nace pendiente. El stock baja al confirmar y vuelve si se cancela una venta ya confirmada o entregada.
 - Las fotos salen del catálogo por unidad. Cada archivo corresponde al modelo recortado de esa página.
 - No hay cobro real. El método de pago es solo una declaración.
@@ -30,7 +30,7 @@ El motor activo es MySQL Community Server 8.4.13, edición GPL.
 - Instalación: `C:\mysql-8.4`
 - phpMyAdmin: `http://localhost/phpmyadmin`, servidor **MySQL Community Server 8.4**
 
-La tienda se abre con `php artisan serve` en `http://127.0.0.1:8002`.
+La aplicación se abre con `php artisan serve --host=127.0.0.1 --port=8002`.
 
 Para que MySQL arranque como servicio de Windows, en una consola de administrador:
 

@@ -63,10 +63,10 @@ Las páginas finales del PDF son coleccionables y no forman parte de este catál
 - El login limita 5 intentos por correo e IP.
 - Formularios con CSRF.
 - El navegador no envía el precio: el servidor lee `products.price`.
-- La cantidad no puede superar el stock ni al agregar al carrito ni al registrar o confirmar.
+- La cantidad no puede superar el stock al registrar o confirmar una venta.
 - El comprobante público solo se muestra en la sesión que registró el pedido.
 - `.env` está en `.gitignore`.
 
 ## Pruebas
 
-`php artisan test` cubre productos, categorías, clientes, inventario, panel, tienda, carrito y el flujo de stock. En la última ejecución de esta entrega pasaron 18 pruebas y 135 afirmaciones.
+`php artisan test` cubre productos, categorías, clientes, inventario, panel y el flujo de stock.

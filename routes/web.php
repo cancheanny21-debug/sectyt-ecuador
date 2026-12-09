@@ -1,30 +1,16 @@
 <?php
 
 use App\Http\Controllers\AuthController;
-use App\Http\Controllers\CartController;
-use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\DashboardController;
-use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\SaleController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', [HomeController::class, 'index'])->name('home');
-Route::get('/catalogo', [CatalogController::class, 'index'])->name('shop.catalog');
-Route::get('/catalogo/{product}', [CatalogController::class, 'show'])->name('shop.products.show');
-Route::get('/promociones', [CatalogController::class, 'promotions'])->name('shop.promotions');
-Route::get('/nosotros', [HomeController::class, 'about'])->name('shop.about');
-Route::get('/contacto', [HomeController::class, 'contact'])->name('shop.contact');
-
-Route::get('/carrito', [CartController::class, 'index'])->name('cart.index');
-Route::post('/carrito', [CartController::class, 'store'])->name('cart.store');
-Route::patch('/carrito/{product}', [CartController::class, 'update'])->name('cart.update');
-Route::delete('/carrito/{product}', [CartController::class, 'destroy'])->name('cart.destroy');
-Route::delete('/carrito', [CartController::class, 'clear'])->name('cart.clear');
-Route::post('/pedidos', [CartController::class, 'checkout'])->name('shop.orders.store');
-Route::get('/pedidos/{sale}', [CartController::class, 'receipt'])->name('shop.orders.show');
+Route::get('/', function () {
+    return redirect()->route(auth()->check() ? 'admin.dashboard' : 'login');
+})->name('home');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'create'])->name('login');

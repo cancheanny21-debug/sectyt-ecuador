@@ -63,9 +63,6 @@
                 </div>
             </div>
 
-            <p class="text-center mt-4 mb-0">
-                <a class="link-light" href="{{ route('home') }}">Volver al inicio</a>
-            </p>
         </div>
     </main>
 @endsection

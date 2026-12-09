@@ -19,29 +19,24 @@ class SaleWorkflowTest extends TestCase
     {
         $admin = User::factory()->create();
         $product = $this->product(95, 5);
+        $customer = Customer::query()->create([
+            'first_name' => 'Carla',
+            'last_name' => 'Pedido',
+            'email' => 'carla.pedido@sectyt.test',
+        ]);
 
-        $this->withSession(['cart' => [$product->id => 2]])
-            ->post(route('shop.orders.store'), [
-                'first_name' => 'Carla',
-                'last_name' => 'Pedido',
-                'email' => 'carla.pedido@sectyt.test',
-                'payment_method' => 'Efectivo',
-                'price' => 1,
-            ])
-            ->assertRedirect();
+        $sale = app(SaleService::class)->register(
+            $customer,
+            [['product_id' => $product->id, 'quantity' => 2]],
+            'Efectivo',
+            null,
+        );
 
-        $sale = Sale::query()->first();
-        $this->assertNotNull($sale);
         $this->assertSame(Sale::STATUS_PENDING, $sale->status);
         $this->assertSame('190.00', $sale->total);
         $this->assertSame('95.00', $sale->details()->first()->unit_price);
         $this->assertNull($sale->user_id);
         $this->assertSame(5, $product->fresh()->stock);
-        $this->assertNull(session('cart'));
-
-        $this->get(route('shop.orders.show', $sale))
-            ->assertOk()
-            ->assertSee('$190.00');
 
         $this->actingAs($admin)
             ->post(route('admin.sales.confirm', $sale))

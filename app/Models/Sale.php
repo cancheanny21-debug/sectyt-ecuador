@@ -48,7 +48,7 @@ class Sale extends Model
     }
 
     /**
-     * El administrador que registró la venta. Es nulo si el pedido nació en la tienda pública.
+     * El administrador que registró la venta.
      */
     public function user(): BelongsTo
     {

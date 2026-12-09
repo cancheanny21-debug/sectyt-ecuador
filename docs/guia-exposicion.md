@@ -1,14 +1,14 @@
 # Guía de exposición
 
-Duración sugerida: mostrar la tienda y después el efecto del stock en el panel.
+Duración sugerida: mostrar el CRUD y después el efecto del stock en una venta.
 
 ## Orden
 
-1. Portada: eslogan, categorías y una foto real del catálogo.
-2. Buscar `1580`. Mostrar el estado agotado y el botón deshabilitado.
-3. Abrir la excavadora `1535`, agregar 1 unidad y registrar un pedido de demostración con un correo `@sectyt.test`.
-4. Mostrar que el pedido queda pendiente y que el stock de esa excavadora sigue igual.
-5. Entrar al panel. Confirmar el pedido y volver a inventario: el stock bajó 1.
+1. Abrir `http://127.0.0.1:8002` e ingresar.
+2. En **Productos**, mostrar **Nuevo producto**, **Ver**, **Editar** y **Eliminar**. La ficha trae la foto del catálogo.
+3. Mostrar que HUINA 1580 está agotado.
+4. En **Ventas**, registrar un pedido de la excavadora `1535`. Queda pendiente y el stock no cambia.
+5. Confirmar el pedido y volver a inventario: el stock bajó 1.
 6. Cancelar ese pedido y mostrar que el stock volvió.
 7. Mencionar que confirmar dos veces no vuelve a descontar, porque el estado ya no es pendiente.
 
@@ -23,4 +23,4 @@ Duración sugerida: mostrar la tienda y después el efecto del stock en el panel
 
 ## Si piden cambiar algo en vivo
 
-Un cambio seguro: el precio de un producto en el panel, o el stock desde Inventario. El carrito leerá el precio nuevo en el siguiente agregado. Una venta ya registrada conserva el precio que tenía al crearse (`sale_details.unit_price`).
+Un cambio seguro: el precio de un producto en el panel, o el stock desde Inventario. Una venta ya registrada conserva el precio que tenía al crearse (`sale_details.unit_price`).
