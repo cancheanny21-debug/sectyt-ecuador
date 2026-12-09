@@ -1,6 +1,6 @@
 # Manual de usuario
 
-La aplicación está en español y los precios están en dólares.
+La aplicación está en español y los precios están en dólares. Los datos se leen de MySQL Community Server 8.4, base `sectyt_ecuador_db`, puerto 3306.
 
 ## Tienda
 

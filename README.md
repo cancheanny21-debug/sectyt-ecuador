@@ -18,29 +18,33 @@ Integrantes:
 - Las fotos salen del catálogo por unidad. Cada archivo corresponde al modelo recortado de esa página.
 - No hay cobro real. El método de pago es solo una declaración.
 
-## Base de datos en XAMPP
+## Base de datos
 
-La base vive en el MariaDB que trae XAMPP.
+El motor activo es MySQL Community Server 8.4.13, edición GPL.
 
 - Servidor: `127.0.0.1`, puerto `3306`
-- Motor: MariaDB 10.4.32 (`mariadb.org binary distribution`)
 - Usuario: `root` sin contraseña
 - Base de la aplicación: `sectyt_ecuador_db`
 - Base de las pruebas: `sectyt_ecuador_testing`
-- phpMyAdmin: `http://localhost/phpmyadmin` (Apache 2.4.58, PHP 8.2.12)
+- Cotejamiento: `utf8mb4_unicode_ci`
+- Instalación: `C:\mysql-8.4`
+- phpMyAdmin: `http://localhost/phpmyadmin`, servidor **MySQL Community Server 8.4**
 
-En phpMyAdmin el nombre se ve como `sectyt_ecuador`. El nombre completo es `sectyt_ecuador_db`. El cotejamiento de la conexión es `utf8mb4_unicode_ci`.
+La tienda se abre con `php artisan serve` en `http://127.0.0.1:8002`.
 
-Laravel usa el controlador `mysql` para hablar con ese MariaDB. Ese nombre identifica el controlador; la conexión llega a XAMPP. Laravel 13 admite MariaDB 10.3 o superior.
+Para que MySQL arranque como servicio de Windows, en una consola de administrador:
 
-La tienda se abre con `php artisan serve` en `http://127.0.0.1:8002`. Apache, dentro de XAMPP, sirve phpMyAdmin.
+```powershell
+C:\mysql-8.4\bin\mysqld.exe --install MySQL84 --defaults-file=C:\mysql-8.4\my.ini
+net start MySQL84
+```
 
-Este proyecto usa `sectyt_ecuador_db` y `sectyt_ecuador_testing`. Las demás bases del servidor quedan fuera.
+Esta sesión no tenía permiso para registrar el servicio. El servidor quedó en ejecución en el puerto 3306 como proceso `mysqld` 8.4.13.
 
 ## Requisitos
 
-- PHP 8.3 o superior y Composer, para artisan
-- XAMPP encendido, con MySQL/MariaDB en el puerto 3306
+- PHP 8.3 o superior y Composer
+- MySQL Community Server 8.4 en el puerto 3306
 
 ## Puesta en marcha
 

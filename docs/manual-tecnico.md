@@ -8,20 +8,23 @@ Zona horaria: `America/Guayaquil`. Idioma: español. Moneda: USD.
 
 ## Dónde está la base
 
-La base está en el MariaDB de XAMPP.
+La aplicación usa MySQL Community Server 8.4.13, edición GPL.
 
 | Dato | Valor |
 | --- | --- |
-| Programa | XAMPP |
-| Motor | MariaDB 10.4.32 |
+| Motor | MySQL Community Server 8.4.13 |
+| Comentario de versión | MySQL Community Server - GPL |
 | Host y puerto | `127.0.0.1:3306` |
 | Usuario | `root` sin contraseña |
 | Base | `sectyt_ecuador_db` |
 | Pruebas | `sectyt_ecuador_testing` |
-| phpMyAdmin | `http://localhost/phpmyadmin` |
+| Instalación | `C:\mysql-8.4` |
+| phpMyAdmin | `http://localhost/phpmyadmin`, segundo servidor |
 | Cotejamiento | `utf8mb4_unicode_ci` |
 
-`DB_CONNECTION=mysql` en `.env` es el controlador de Laravel. La conexión llega al MariaDB de XAMPP. phpMyAdmin usa el PHP 8.2.12 de Apache. La aplicación usa el PHP de la consola y el puerto 8002.
+La consulta de comprobación es `SELECT VERSION(), @@version_comment, @@port`. El resultado de esta entrega fue `8.4.13`, `MySQL Community Server - GPL`, puerto `3306`.
+
+Las tablas se crearon con `php artisan migrate`. Los registros se copiaron desde el respaldo, con los mismos identificadores: 9 categorías, 38 productos, 3 clientes, 1 usuario, 290 unidades y 5 claves foráneas. No se volvió a ejecutar el seeder, para no duplicar ni resetear el stock.
 
 ## Tablas
 
@@ -38,7 +41,7 @@ Relaciones:
 
 ## Pedido e inventario
 
-`SaleService::register()` abre una transacción, bloquea cada producto con `lockForUpdate()`, copia el precio guardado en MariaDB y crea la venta en estado `pendiente`. No descuenta stock.
+`SaleService::register()` abre una transacción, bloquea cada producto con `lockForUpdate()`, copia el precio guardado en MySQL y crea la venta en estado `pendiente`. No descuenta stock.
 
 `confirm()` solo acepta un pendiente, vuelve a bloquear los productos y descuenta. Si no alcanza, la transacción se revierte.
 

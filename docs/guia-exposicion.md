@@ -18,7 +18,7 @@ Duración sugerida: mostrar la tienda y después el efecto del stock en el panel
 - HUINA 1580 y HUINA 1577 están agotados en el catálogo.
 - El stock distinto de cero es de demostración.
 - No hay pasarela de pago.
-- La base está en XAMPP: MariaDB 10.4.32, puerto 3306, base `sectyt_ecuador_db`, visible en `http://localhost/phpmyadmin`. Laravel 13 la admite desde MariaDB 10.3.
+- El motor activo es MySQL Community Server 8.4.13 en `127.0.0.1:3306`, base `sectyt_ecuador_db`. En phpMyAdmin se elige el servidor MySQL Community Server 8.4.
 - El servidor de esta aplicación usa el puerto 8002.
 
 ## Si piden cambiar algo en vivo
