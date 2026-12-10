@@ -78,6 +78,20 @@ php artisan test
 
 Las pruebas usan la base `sectyt_ecuador_testing`. Hay que crearla una vez en el mismo servidor.
 
+## Evidencia
+
+Ingreso en `http://127.0.0.1:8002`.
+
+![Ingreso administrativo](docs/capturas/ingreso.png)
+
+Panel con los datos de la base: 38 productos, 9 categorías, 3 clientes y 290 unidades.
+
+![Panel administrativo](docs/capturas/panel.png)
+
+Formulario para crear un producto, en `http://127.0.0.1:8002/admin/productos/create`.
+
+![Registrar producto](docs/capturas/registrar-producto.png)
+
 ## Documentación
 
 - `docs/manual-usuario.md`
